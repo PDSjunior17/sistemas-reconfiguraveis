@@ -1,0 +1,7 @@
+# Quartus II Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
+QUARTUS_VERSION = "9.1"
+DATE = "23:30:00  December 10, 2026"
+
+# Revisions
+
+PROJECT_REVISION = "Trabalho4_PUC262"

@@ -1,11 +1,11 @@
--- PUC-262: memória de programa gerada a partir de progfinal_sim.asm
--- End  Hexa  Instrução
--- 000  20FF  inicio: MOVI R0, 0FFh       ; todos os pinos da porta A como saída
+-- PUC-262: memoria de programa gerada a partir de progfinal_sim.asm
+-- End  Hexa  Instrucao
+-- 000  20FF  inicio: MOVI R0, 0FFh       ; todos os pinos da porta A como saida
 -- 001  6003  WR   R0, 003h       ; dir_reg da port_A
--- 002  2001  MOVI R0, 01h        ; começa com o LED0 aceso
+-- 002  2001  MOVI R0, 01h        ; comeca com o LED0 aceso
 -- 003  6002  WR   R0, 002h       ; port_reg da port_A
 -- 004  C020  loop:   CALL atraso         ; espera ~0,1 s
--- 005  6A04  RD   R1, 004h       ; lê a porta B
+-- 005  6A04  RD   R1, 004h       ; le a porta B
 -- 006  2B80  ANDI R1, 80h        ; isola o bit 7 (SW17); atualiza RZ
 -- 007  980A  JZ   esq            ; SW17 = 0 -> gira para a esquerda
 -- 008  4600  RR   R0             ; SW17 = 1 -> gira para a direita
@@ -16,7 +16,7 @@
 -- 020  2802  atraso: MOVI R1, N1
 -- 021  3002  L1:     MOVI R2, N2
 -- 022  3803  L2:     MOVI R3, N3
--- 023  3F01  L3:     SUBI R3, 01h        ; laço interno: 4 ciclos por volta
+-- 023  3F01  L3:     SUBI R3, 01h        ; laco interno: 4 ciclos por volta
 -- 024  9826  JZ   F3
 -- 025  8023  JMP  L3
 -- 026  3701  F3:     SUBI R2, 01h

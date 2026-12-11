@@ -1,0 +1,141 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2010 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 256 272)
+	(text "Trabalho4_Control" (rect 5 0 94 10)(font "Arial" ))
+	(text "inst" (rect 8 242 25 252)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "nrst" (rect 0 0 18 10)(font "Arial" ))
+		(text "nrst" (rect 21 27 39 37)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "clk" (rect 0 0 14 10)(font "Arial" ))
+		(text "clk" (rect 21 43 35 53)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "opcode[15..8]" (rect 0 0 67 10)(font "Arial" ))
+		(text "opcode[15..8]" (rect 21 59 88 69)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "status_in[4..0]" (rect 0 0 70 10)(font "Arial" ))
+		(text "status_in[4..0]" (rect 21 75 91 85)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 240 32)
+		(output)
+		(text "reg_a_on_dext" (rect 0 0 71 10)(font "Arial" ))
+		(text "reg_a_on_dext" (rect 148 27 219 37)(font "Arial" ))
+		(line (pt 240 32)(pt 224 32)(line_width 1))
+	)
+	(port
+		(pt 240 48)
+		(output)
+		(text "alu_on_dint" (rect 0 0 55 10)(font "Arial" ))
+		(text "alu_on_dint" (rect 164 43 219 53)(font "Arial" ))
+		(line (pt 240 48)(pt 224 48)(line_width 1))
+	)
+	(port
+		(pt 240 64)
+		(output)
+		(text "dext_on_dint" (rect 0 0 62 10)(font "Arial" ))
+		(text "dext_on_dint" (rect 157 59 219 69)(font "Arial" ))
+		(line (pt 240 64)(pt 224 64)(line_width 1))
+	)
+	(port
+		(pt 240 80)
+		(output)
+		(text "alu_bin_sel" (rect 0 0 54 10)(font "Arial" ))
+		(text "alu_bin_sel" (rect 165 75 219 85)(font "Arial" ))
+		(line (pt 240 80)(pt 224 80)(line_width 1))
+	)
+	(port
+		(pt 240 96)
+		(output)
+		(text "ram_addr_sel" (rect 0 0 66 10)(font "Arial" ))
+		(text "ram_addr_sel" (rect 153 91 219 101)(font "Arial" ))
+		(line (pt 240 96)(pt 224 96)(line_width 1))
+	)
+	(port
+		(pt 240 112)
+		(output)
+		(text "reg_wr_ena" (rect 0 0 56 10)(font "Arial" ))
+		(text "reg_wr_ena" (rect 163 107 219 117)(font "Arial" ))
+		(line (pt 240 112)(pt 224 112)(line_width 1))
+	)
+	(port
+		(pt 240 128)
+		(output)
+		(text "status_reg_wr_ena[4..0]" (rect 0 0 119 10)(font "Arial" ))
+		(text "status_reg_wr_ena[4..0]" (rect 100 123 219 133)(font "Arial" ))
+		(line (pt 240 128)(pt 224 128)(line_width 3))
+	)
+	(port
+		(pt 240 144)
+		(output)
+		(text "alu_op[3..0]" (rect 0 0 57 10)(font "Arial" ))
+		(text "alu_op[3..0]" (rect 162 139 219 149)(font "Arial" ))
+		(line (pt 240 144)(pt 224 144)(line_width 3))
+	)
+	(port
+		(pt 240 160)
+		(output)
+		(text "stack_push" (rect 0 0 56 10)(font "Arial" ))
+		(text "stack_push" (rect 163 155 219 165)(font "Arial" ))
+		(line (pt 240 160)(pt 224 160)(line_width 1))
+	)
+	(port
+		(pt 240 176)
+		(output)
+		(text "stack_pop" (rect 0 0 50 10)(font "Arial" ))
+		(text "stack_pop" (rect 169 171 219 181)(font "Arial" ))
+		(line (pt 240 176)(pt 224 176)(line_width 1))
+	)
+	(port
+		(pt 240 192)
+		(output)
+		(text "pc_ctrl[1..0]" (rect 0 0 59 10)(font "Arial" ))
+		(text "pc_ctrl[1..0]" (rect 160 187 219 197)(font "Arial" ))
+		(line (pt 240 192)(pt 224 192)(line_width 3))
+	)
+	(port
+		(pt 240 208)
+		(output)
+		(text "r_nwr" (rect 0 0 27 10)(font "Arial" ))
+		(text "r_nwr" (rect 192 203 219 213)(font "Arial" ))
+		(line (pt 240 208)(pt 224 208)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 224 240)(line_width 1))
+	)
+)

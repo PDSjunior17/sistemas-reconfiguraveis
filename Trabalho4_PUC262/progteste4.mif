@@ -1,7 +1,7 @@
--- PUC-262: memória de programa gerada a partir de progteste4.asm
--- End  Hexa  Instrução
+-- PUC-262: memoria de programa gerada a partir de progteste4.asm
+-- End  Hexa  Instrucao
 -- 000  20FF  MOVI  R0, 0FFh
--- 001  6003  WR    R0, 003h      ; port_A como saída
+-- 001  6003  WR    R0, 003h      ; port_A como saida
 -- 002  285A  MOVI  R1, 5Ah
 -- 003  29A0  ORI   R1, 0A0h      ; FA
 -- 004  2A0F  XORI  R1, 0Fh       ; F5
@@ -22,7 +22,7 @@
 -- 013  1F80  SUB   R3, R2        ; EF
 -- 014  1E40  SUBC  R3, R1        ; EF-EF-0 = 00, Z=1
 -- 015  9817  JZ    ok1
--- 016  7002  WR    R2, 002h      ; (não deve executar)
+-- 016  7002  WR    R2, 002h      ; (nao deve executar)
 -- 017  7802  ok1:    WR    R3, 002h      ; -> 00
 -- 018  2096  MOVI  R0, 96h       ; 1001 0110
 -- 019  4000  NOT   R0            ; 69
@@ -36,7 +36,7 @@
 -- 021  4600  RR    R0            ; 9A, C=1
 -- 022  6002  WR    R0, 002h      ; -> 9A
 -- 023  8825  JC    ok2
--- 024  7002  WR    R2, 002h      ; (não deve executar)
+-- 024  7002  WR    R2, 002h      ; (nao deve executar)
 -- 025  207F  ok2:    MOVI  R0, 7Fh
 -- 026  2501  ADDI  R0, 01h       ; 80: V=1, N=1, H=1
 -- 027  A029  JV    ok3
@@ -46,12 +46,12 @@
 -- 02B  902D  ok4:    JH    ok5
 -- 02C  7002  WR    R2, 002h
 -- 02D  2001  ok5:    MOVI  R0, 01h       ; Z=0
--- 02E  9852  JZ    erro          ; não desvia
+-- 02E  9852  JZ    erro          ; nao desvia
 -- 02F  6002  WR    R0, 002h      ; -> 01
 -- 030  20A5  MOVI  R0, 0A5h
--- 031  6020  WR    R0, 020h      ; primeira posição de RAM
+-- 031  6020  WR    R0, 020h      ; primeira posicao de RAM
 -- 032  205A  MOVI  R0, 5Ah
--- 033  61FF  WR    R0, 1FFh      ; última posição de RAM
+-- 033  61FF  WR    R0, 1FFh      ; ultima posicao de RAM
 -- 034  6A20  RD    R1, 020h
 -- 035  73FF  RD    R2, 1FFh
 -- 036  6802  WR    R1, 002h      ; -> A5
@@ -69,13 +69,13 @@
 -- 042  7C00  WRX   R3            ; mem[030] = A5
 -- 043  6230  RD    R0, 030h
 -- 044  6002  WR    R0, 002h      ; -> A5
--- 045  6A00  RD    R1, 000h      ; lê reg_xl
+-- 045  6A00  RD    R1, 000h      ; le reg_xl
 -- 046  6802  WR    R1, 002h      ; -> 30
 -- 047  2002  MOVI  R0, 02h
 -- 048  6000  WR    R0, 000h      ; RX = 002 (port_reg A)
 -- 049  283C  MOVI  R1, 3Ch
--- 04A  6C00  WRX   R1            ; escreve na porta A por endereçamento indireto -> 3C
--- 04B  7203  RD    R2, 003h      ; lê dir_reg A
+-- 04A  6C00  WRX   R1            ; escreve na porta A por enderecamento indireto -> 3C
+-- 04B  7203  RD    R2, 003h      ; le dir_reg A
 -- 04C  7002  WR    R2, 002h      ; -> FF
 -- 04D  2000  MOVI  R0, 00h
 -- 04E  C100  CALL  sub1

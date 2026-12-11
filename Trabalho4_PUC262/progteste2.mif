@@ -1,12 +1,12 @@
--- PUC-262: memória de programa gerada a partir de progteste2.asm
--- End  Hexa  Instrução
--- 000  20FF  MOVI R0, 0FFh       ; configura todos os pinos da porta A como saída
+-- PUC-262: memoria de programa gerada a partir de progteste2.asm
+-- End  Hexa  Instrucao
+-- 000  20FF  MOVI R0, 0FFh       ; configura todos os pinos da porta A como saida
 -- 001  6003  WR   R0, 003h       ; escreve em dir_reg (port_A)
 -- 002  2001  MOVI R0, 01h
 -- 003  6002  loop:   WR   R0, 002h       ; acende o LED
--- 004  C020  CALL atraso         ; vai para a sub-rotina no endereço 020h
+-- 004  C020  CALL atraso         ; vai para a sub-rotina no endereco 020h
 -- 005  4700  RL   R0             ; rotaciona para a esquerda
--- 006  8003  JMP  loop           ; salta para o endereço 003h
+-- 006  8003  JMP  loop           ; salta para o endereco 003h
 -- 020  F000  atraso: RET                 ; retorna
 
 WIDTH=16;

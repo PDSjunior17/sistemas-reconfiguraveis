@@ -15,6 +15,7 @@ Números: 0FFh / FFh (hexa com sufixo h), 0x1F, 0b1010 ou decimal.
 """
 import re
 import sys
+import unicodedata
 
 ALU2 = {"MOV": 0, "OR": 1, "XOR": 2, "AND": 3, "ADDC": 4, "ADD": 5, "SUBC": 6, "SUB": 7}
 ALUI = {"MOVI": 0, "ORI": 1, "XORI": 2, "ANDI": 3, "ADDCI": 4, "ADDI": 5, "SUBCI": 6, "SUBI": 7}
@@ -143,8 +144,11 @@ def gerar_mif(rom, listagem, destino, fonte):
                 out.append(f"\t[{end:03X}..{fim:03X}]  :   0000;")
             end = fim + 1
     out.append("END;")
+    texto = "\n".join(out) + "\n"
+    # o Quartus 9.1 lê o .mif como ASCII: remove acentos dos comentários
+    texto = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
     with open(destino, "w", newline="\r\n") as f:
-        f.write("\n".join(out) + "\n")
+        f.write(texto)
 
 
 # ---------------------------------------------------------------- simulador

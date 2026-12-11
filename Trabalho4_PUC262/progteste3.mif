@@ -1,20 +1,20 @@
--- PUC-262: memória de programa gerada a partir de progteste3.asm
--- End  Hexa  Instrução
--- 000  20FF  MOVI R0, 0FFh       ; configura todos os pinos da porta A como saída
+-- PUC-262: memoria de programa gerada a partir de progteste3.asm
+-- End  Hexa  Instrucao
+-- 000  20FF  MOVI R0, 0FFh       ; configura todos os pinos da porta A como saida
 -- 001  6003  WR   R0, 003h       ; escreve em dir_reg (port_A)
 -- 002  2001  MOVI R0, 01h
 -- 003  6002  loop:   WR   R0, 002h       ; acende o LED
--- 004  C020  CALL atraso         ; vai para a sub-rotina no endereço 020h
+-- 004  C020  CALL atraso         ; vai para a sub-rotina no endereco 020h
 -- 005  4700  RL   R0             ; rotaciona para a esquerda
--- 006  8003  JMP  loop           ; salta para o endereço 003h
+-- 006  8003  JMP  loop           ; salta para o endereco 003h
 -- 020  2802  atraso: MOVI R1, 02h        ; carrega R1: primeiro decremento vai a 01
 -- 021  3002  L1:     MOVI R2, 02h        ; carrega R2: primeiro decremento vai a 01
 -- 022  3802  L2:     MOVI R3, 02h        ; carrega R3: primeiro decremento vai a 01
 -- 023  3F01  L3:     SUBI R3, 01h        ; decrementa R3
--- 024  9826  JZ   F3             ; R3 chegou a zero: sai do laço interno
+-- 024  9826  JZ   F3             ; R3 chegou a zero: sai do laco interno
 -- 025  8023  JMP  L3
 -- 026  3701  F3:     SUBI R2, 01h        ; decrementa R2
--- 027  9829  JZ   F2             ; R2 chegou a zero: sai do laço do meio
+-- 027  9829  JZ   F2             ; R2 chegou a zero: sai do laco do meio
 -- 028  8022  JMP  L2
 -- 029  2F01  F2:     SUBI R1, 01h        ; decrementa R1
 -- 02A  982C  JZ   F1             ; R1 chegou a zero: fim do atraso
