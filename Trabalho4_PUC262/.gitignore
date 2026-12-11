@@ -2,3 +2,4 @@ db/
 incremental_db/
 __pycache__/
 *.zip
+!entrega/Trabalho4_PUC262.zip

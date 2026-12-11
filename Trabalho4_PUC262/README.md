@@ -3,6 +3,9 @@
 Projeto Quartus II 9.1 SP2 (Cyclone II EP2C35F672C6, placa DE2).
 Topo da hierarquia em diagrama esquemático: `Trabalho4_PUC262.bdf`.
 
+* Roteiro detalhado da apresentação: [`APRESENTACAO.md`](APRESENTACAO.md).
+* Pacote de entrega (projeto completo, já compilado): [`entrega/Trabalho4_PUC262.zip`](entrega/Trabalho4_PUC262.zip).
+
 ## Arquivos
 
 | Arquivo | Conteúdo |
