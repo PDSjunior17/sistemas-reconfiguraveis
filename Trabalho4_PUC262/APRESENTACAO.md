@@ -127,7 +127,7 @@ sub-rotina = N1 × (N2 × (4 × N3 + 4) + 4)
 | Item | Valor |
 |---|---|
 | Dispositivo | Cyclone II EP2C35F672C6 |
-| Elementos lógicos | 5.402 (16%) |
+| Elementos lógicos | 5.414 (16%) |
 | Bits de memória | 32.768 (ROM 2k × 16) |
 | Pinos | 18 |
 | fmax | 56,07 MHz (folga de 2,165 ns a 50 MHz) |

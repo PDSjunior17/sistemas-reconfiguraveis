@@ -1,5 +1,5 @@
 Classic Timing Analyzer report for Trabalho4_PUC262
-Fri Dec 11 00:00:59 2026
+Fri Dec 11 10:42:16 2026
 Quartus II Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
 
 
@@ -620,7 +620,7 @@ Parallel compilation was disabled, but you have multiple processors available. E
 Info: *******************************************************************
 Info: Running Quartus II Classic Timing Analyzer
     Info: Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
-    Info: Processing started: Fri Dec 11 00:00:25 2026
+    Info: Processing started: Fri Dec 11 10:41:53 2026
 Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off Trabalho4_PUC262 -c Trabalho4_PUC262 --timing_analysis_only
 Warning: Timing Analysis is analyzing one or more combinational loops as latches
     Warning: Node "Trabalho3_PortIO:port_io_B|latch[7]" is a latch
@@ -807,9 +807,9 @@ Info: th for register "Trabalho3_PortIO:port_io_B|latch[1]" (data pin = "port_b[
         Info: Total interconnect delay = 5.562 ns ( 83.28 % )
 Info: All timing requirements were met for slow timing model timing analysis. See Report window for more details.
 Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 19 warnings
-    Info: Peak virtual memory: 170 megabytes
-    Info: Processing ended: Fri Dec 11 00:01:00 2026
-    Info: Elapsed time: 00:00:35
+    Info: Peak virtual memory: 167 megabytes
+    Info: Processing ended: Fri Dec 11 10:42:17 2026
+    Info: Elapsed time: 00:00:24
     Info: Total CPU time (on all processors): 00:00:00
 
 

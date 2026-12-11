@@ -202,7 +202,7 @@ Na placa:
 
 * Compilação completa no Quartus II 9.1 SP2:
   * 0 erros;
-  * 5.402 elementos lógicos (16%) e 32.768 bits de memória (ROM);
+  * 5.414 elementos lógicos (16%) e 32.768 bits de memória (ROM);
   * **fmax = 56,07 MHz**, com folga de 2,165 ns a 50 MHz.
 * Os avisos restantes são esperados:
   * tri-states internos convertidos em lógica (a Cyclone II não tem tri-state interno);
