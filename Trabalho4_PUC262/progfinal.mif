@@ -1,0 +1,65 @@
+-- PUC-262: memória de programa gerada a partir de progfinal.asm
+-- End  Hexa  Instrução
+-- 000  20FF  inicio: MOVI R0, 0FFh       ; todos os pinos da porta A como saída
+-- 001  6003  WR   R0, 003h       ; dir_reg da port_A
+-- 002  2001  MOVI R0, 01h        ; começa com o LED0 aceso
+-- 003  6002  WR   R0, 002h       ; port_reg da port_A
+-- 004  C020  loop:   CALL atraso         ; espera ~0,1 s
+-- 005  6A04  RD   R1, 004h       ; lê a porta B
+-- 006  2B80  ANDI R1, 80h        ; isola o bit 7 (SW17); atualiza RZ
+-- 007  980A  JZ   esq            ; SW17 = 0 -> gira para a esquerda
+-- 008  4600  RR   R0             ; SW17 = 1 -> gira para a direita
+-- 009  800B  JMP  mostra
+-- 00A  4700  esq:    RL   R0
+-- 00B  6002  mostra: WR   R0, 002h       ; atualiza os LEDs
+-- 00C  8004  JMP  loop
+-- 020  2814  atraso: MOVI R1, N1
+-- 021  30F9  L1:     MOVI R2, N2
+-- 022  38FA  L2:     MOVI R3, N3
+-- 023  3F01  L3:     SUBI R3, 01h        ; laço interno: 4 ciclos por volta
+-- 024  9826  JZ   F3
+-- 025  8023  JMP  L3
+-- 026  3701  F3:     SUBI R2, 01h
+-- 027  9829  JZ   F2
+-- 028  8022  JMP  L2
+-- 029  2F01  F2:     SUBI R1, 01h
+-- 02A  982C  JZ   F1
+-- 02B  8021  JMP  L1
+-- 02C  F000  F1:     RET
+
+WIDTH=16;
+DEPTH=2048;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	000  :   20FF;
+	001  :   6003;
+	002  :   2001;
+	003  :   6002;
+	004  :   C020;
+	005  :   6A04;
+	006  :   2B80;
+	007  :   980A;
+	008  :   4600;
+	009  :   800B;
+	00A  :   4700;
+	00B  :   6002;
+	00C  :   8004;
+	[00D..01F]  :   0000;
+	020  :   2814;
+	021  :   30F9;
+	022  :   38FA;
+	023  :   3F01;
+	024  :   9826;
+	025  :   8023;
+	026  :   3701;
+	027  :   9829;
+	028  :   8022;
+	029  :   2F01;
+	02A  :   982C;
+	02B  :   8021;
+	02C  :   F000;
+	[02D..7FF]  :   0000;
+END;

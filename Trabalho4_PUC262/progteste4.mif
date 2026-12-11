@@ -1,0 +1,195 @@
+-- PUC-262: memória de programa gerada a partir de progteste4.asm
+-- End  Hexa  Instrução
+-- 000  20FF  MOVI  R0, 0FFh
+-- 001  6003  WR    R0, 003h      ; port_A como saída
+-- 002  285A  MOVI  R1, 5Ah
+-- 003  29A0  ORI   R1, 0A0h      ; FA
+-- 004  2A0F  XORI  R1, 0Fh       ; F5
+-- 005  2B3C  ANDI  R1, 3Ch       ; 34
+-- 006  6802  WR    R1, 002h      ; -> 34
+-- 007  2DCC  ADDI  R1, 0CCh      ; 34+CC = 00, C=1 Z=1
+-- 008  2C10  ADDCI R1, 10h       ; 00+10+1 = 11
+-- 009  2F12  SUBI  R1, 12h       ; 11-12 = FF, C=1 (borrow), N=1
+-- 00A  2E0F  SUBCI R1, 0Fh       ; FF-0F-1 = EF
+-- 00B  6802  WR    R1, 002h      ; -> EF
+-- 00C  300F  MOVI  R2, 0Fh
+-- 00D  1840  MOV   R3, R1        ; R3 = EF
+-- 00E  1B80  AND   R3, R2        ; 0F
+-- 00F  1940  OR    R3, R1        ; EF
+-- 010  1A80  XOR   R3, R2        ; E0
+-- 011  1D80  ADD   R3, R2        ; EF
+-- 012  1C80  ADDC  R3, R2        ; EF+0F+0 = FE, C=0
+-- 013  1F80  SUB   R3, R2        ; EF
+-- 014  1E40  SUBC  R3, R1        ; EF-EF-0 = 00, Z=1
+-- 015  9817  JZ    ok1
+-- 016  7002  WR    R2, 002h      ; (não deve executar)
+-- 017  7802  ok1:    WR    R3, 002h      ; -> 00
+-- 018  2096  MOVI  R0, 96h       ; 1001 0110
+-- 019  4000  NOT   R0            ; 69
+-- 01A  4100  SRA   R0            ; 34, C=1
+-- 01B  4400  RRC   R0            ; 9A (C entra no bit 7), C=0
+-- 01C  4100  SRA   R0            ; CD, C=0
+-- 01D  4200  SRL   R0            ; 66, C=1
+-- 01E  4500  RLC   R0            ; CD, C=0
+-- 01F  4300  SLL   R0            ; 9A, C=1
+-- 020  4700  RL    R0            ; 35, C=1
+-- 021  4600  RR    R0            ; 9A, C=1
+-- 022  6002  WR    R0, 002h      ; -> 9A
+-- 023  8825  JC    ok2
+-- 024  7002  WR    R2, 002h      ; (não deve executar)
+-- 025  207F  ok2:    MOVI  R0, 7Fh
+-- 026  2501  ADDI  R0, 01h       ; 80: V=1, N=1, H=1
+-- 027  A029  JV    ok3
+-- 028  7002  WR    R2, 002h
+-- 029  A82B  ok3:    JN    ok4
+-- 02A  7002  WR    R2, 002h
+-- 02B  902D  ok4:    JH    ok5
+-- 02C  7002  WR    R2, 002h
+-- 02D  2001  ok5:    MOVI  R0, 01h       ; Z=0
+-- 02E  9852  JZ    erro          ; não desvia
+-- 02F  6002  WR    R0, 002h      ; -> 01
+-- 030  20A5  MOVI  R0, 0A5h
+-- 031  6020  WR    R0, 020h      ; primeira posição de RAM
+-- 032  205A  MOVI  R0, 5Ah
+-- 033  61FF  WR    R0, 1FFh      ; última posição de RAM
+-- 034  6A20  RD    R1, 020h
+-- 035  73FF  RD    R2, 1FFh
+-- 036  6802  WR    R1, 002h      ; -> A5
+-- 037  7002  WR    R2, 002h      ; -> 5A
+-- 038  20FF  MOVI  R0, 0FFh
+-- 039  6000  WR    R0, 000h      ; reg_xl = FF
+-- 03A  2001  MOVI  R0, 01h
+-- 03B  6001  WR    R0, 001h      ; reg_xh = 01 -> RX = 1FF
+-- 03C  7E00  RDX   R3            ; R3 = mem[1FF] = 5A
+-- 03D  3AFF  XORI  R3, 0FFh      ; A5
+-- 03E  2030  MOVI  R0, 30h
+-- 03F  6000  WR    R0, 000h      ; reg_xl = 30
+-- 040  2000  MOVI  R0, 00h
+-- 041  6001  WR    R0, 001h      ; RX = 030
+-- 042  7C00  WRX   R3            ; mem[030] = A5
+-- 043  6230  RD    R0, 030h
+-- 044  6002  WR    R0, 002h      ; -> A5
+-- 045  6A00  RD    R1, 000h      ; lê reg_xl
+-- 046  6802  WR    R1, 002h      ; -> 30
+-- 047  2002  MOVI  R0, 02h
+-- 048  6000  WR    R0, 000h      ; RX = 002 (port_reg A)
+-- 049  283C  MOVI  R1, 3Ch
+-- 04A  6C00  WRX   R1            ; escreve na porta A por endereçamento indireto -> 3C
+-- 04B  7203  RD    R2, 003h      ; lê dir_reg A
+-- 04C  7002  WR    R2, 002h      ; -> FF
+-- 04D  2000  MOVI  R0, 00h
+-- 04E  C100  CALL  sub1
+-- 04F  6002  WR    R0, 002h      ; -> 03
+-- 050  F800  NOP
+-- 051  8054  JMP   fim
+-- 052  20EE  erro:   MOVI  R0, 0EEh
+-- 053  6002  WR    R0, 002h
+-- 054  8054  fim:    JMP   fim
+-- 100  2501  sub1:   ADDI  R0, 01h
+-- 101  C104  CALL  sub2
+-- 102  2501  ADDI  R0, 01h
+-- 103  F000  RET
+-- 104  2501  sub2:   ADDI  R0, 01h
+-- 105  F000  RET
+
+WIDTH=16;
+DEPTH=2048;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	000  :   20FF;
+	001  :   6003;
+	002  :   285A;
+	003  :   29A0;
+	004  :   2A0F;
+	005  :   2B3C;
+	006  :   6802;
+	007  :   2DCC;
+	008  :   2C10;
+	009  :   2F12;
+	00A  :   2E0F;
+	00B  :   6802;
+	00C  :   300F;
+	00D  :   1840;
+	00E  :   1B80;
+	00F  :   1940;
+	010  :   1A80;
+	011  :   1D80;
+	012  :   1C80;
+	013  :   1F80;
+	014  :   1E40;
+	015  :   9817;
+	016  :   7002;
+	017  :   7802;
+	018  :   2096;
+	019  :   4000;
+	01A  :   4100;
+	01B  :   4400;
+	01C  :   4100;
+	01D  :   4200;
+	01E  :   4500;
+	01F  :   4300;
+	020  :   4700;
+	021  :   4600;
+	022  :   6002;
+	023  :   8825;
+	024  :   7002;
+	025  :   207F;
+	026  :   2501;
+	027  :   A029;
+	028  :   7002;
+	029  :   A82B;
+	02A  :   7002;
+	02B  :   902D;
+	02C  :   7002;
+	02D  :   2001;
+	02E  :   9852;
+	02F  :   6002;
+	030  :   20A5;
+	031  :   6020;
+	032  :   205A;
+	033  :   61FF;
+	034  :   6A20;
+	035  :   73FF;
+	036  :   6802;
+	037  :   7002;
+	038  :   20FF;
+	039  :   6000;
+	03A  :   2001;
+	03B  :   6001;
+	03C  :   7E00;
+	03D  :   3AFF;
+	03E  :   2030;
+	03F  :   6000;
+	040  :   2000;
+	041  :   6001;
+	042  :   7C00;
+	043  :   6230;
+	044  :   6002;
+	045  :   6A00;
+	046  :   6802;
+	047  :   2002;
+	048  :   6000;
+	049  :   283C;
+	04A  :   6C00;
+	04B  :   7203;
+	04C  :   7002;
+	04D  :   2000;
+	04E  :   C100;
+	04F  :   6002;
+	050  :   F800;
+	051  :   8054;
+	052  :   20EE;
+	053  :   6002;
+	054  :   8054;
+	[055..0FF]  :   0000;
+	100  :   2501;
+	101  :   C104;
+	102  :   2501;
+	103  :   F000;
+	104  :   2501;
+	105  :   F000;
+	[106..7FF]  :   0000;
+END;

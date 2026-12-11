@@ -1,0 +1,22 @@
+-- PUC-262: memória de programa gerada a partir de progteste1.asm
+-- End  Hexa  Instrução
+-- 000  20FF  MOVI R0, 0FFh       ; configura todos os pinos da porta A como saída
+-- 001  6003  WR   R0, 003h       ; escreve em dir_reg (port_A)
+-- 002  6A04  loop:   RD   R1, 004h       ; lê porta B e escreve em R1
+-- 003  6802  WR   R1, 002h       ; transfere R1 para a porta A
+-- 004  8002  JMP  loop           ; salta para o endereço 002h
+
+WIDTH=16;
+DEPTH=2048;
+
+ADDRESS_RADIX=HEX;
+DATA_RADIX=HEX;
+
+CONTENT BEGIN
+	000  :   20FF;
+	001  :   6003;
+	002  :   6A04;
+	003  :   6802;
+	004  :   8002;
+	[005..7FF]  :   0000;
+END;
