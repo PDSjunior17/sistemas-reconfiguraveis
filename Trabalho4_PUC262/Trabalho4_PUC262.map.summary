@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Thu Dec 10 23:58:26 2026
+Quartus II Version : 9.1 Build 350 03/24/2010 SP 2 SJ Web Edition
+Revision Name : Trabalho4_PUC262
+Top-level Entity Name : Trabalho4_PUC262
+Family : Cyclone II
+Total logic elements : 7,502
+    Total combinational functions : 3,597
+    Dedicated logic registers : 4,027
+Total registers : 4027
+Total pins : 18
+Total virtual pins : 0
+Total memory bits : 32,768
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

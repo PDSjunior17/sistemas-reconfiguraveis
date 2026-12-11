@@ -1,0 +1,66 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 0.722 ns
+From           : port_a[1]
+To             : Trabalho3_PortIO:port_io_A|latch[1]
+From Clock     : --
+To Clock       : clk
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 9.606 ns
+From           : Trabalho3_PortIO:port_io_A|dir_reg[1]
+To             : port_a[1]
+From Clock     : clk
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 5.140 ns
+From           : port_b[1]
+To             : Trabalho3_PortIO:port_io_B|latch[1]
+From Clock     : --
+To Clock       : clk
+Failed Paths   : 0
+
+Type           : Clock Setup: 'clk'
+Slack          : 2.165 ns
+Required Time  : 50.00 MHz ( period = 20.000 ns )
+Actual Time    : 56.07 MHz ( period = 17.835 ns )
+From           : rom_2kx16:rom|altsyncram:altsyncram_component|altsyncram_2i71:auto_generated|q_a[15]
+To             : Trabalho2_RegBank:reg_bank|R3[2]
+From Clock     : clk
+To Clock       : clk
+Failed Paths   : 0
+
+Type           : Clock Hold: 'clk'
+Slack          : 0.391 ns
+Required Time  : 50.00 MHz ( period = 20.000 ns )
+Actual Time    : N/A
+From           : Trabalho2_RegStatus:status_reg|registradores[4]
+To             : Trabalho2_RegStatus:status_reg|registradores[4]
+From Clock     : clk
+To Clock       : clk
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+

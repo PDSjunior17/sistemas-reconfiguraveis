@@ -38,3 +38,30 @@ set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name LL_ROOT_REGION ON -section_id "Root Region"
 set_global_assignment -name LL_MEMBER_STATE LOCKED -section_id "Root Region"
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+
+# ---------------------------------------------------------------------------
+# Pinagem DE2 (DE2_Pin_Table): clk = CLOCK_50, nrst = KEY[3]
+# port_a[7..0] -> LEDR[7..0]
+# port_b[7..0] -> SW[17], SW[16], SW[15], SW[14], SW[13], KEY[2], KEY[1], KEY[0]
+# ---------------------------------------------------------------------------
+set_location_assignment PIN_N2 -to clk
+set_location_assignment PIN_W26 -to nrst
+set_location_assignment PIN_AE23 -to port_a[0]
+set_location_assignment PIN_AF23 -to port_a[1]
+set_location_assignment PIN_AB21 -to port_a[2]
+set_location_assignment PIN_AC22 -to port_a[3]
+set_location_assignment PIN_AD22 -to port_a[4]
+set_location_assignment PIN_AD23 -to port_a[5]
+set_location_assignment PIN_AD21 -to port_a[6]
+set_location_assignment PIN_AC21 -to port_a[7]
+set_location_assignment PIN_G26 -to port_b[0]
+set_location_assignment PIN_N23 -to port_b[1]
+set_location_assignment PIN_P23 -to port_b[2]
+set_location_assignment PIN_T7 -to port_b[3]
+set_location_assignment PIN_U3 -to port_b[4]
+set_location_assignment PIN_U4 -to port_b[5]
+set_location_assignment PIN_V1 -to port_b[6]
+set_location_assignment PIN_V2 -to port_b[7]
+
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name FMAX_REQUIREMENT "50 MHz"
